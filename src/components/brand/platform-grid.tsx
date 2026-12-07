@@ -1,102 +1,91 @@
-import Image from "next/image"
 import Link from "next/link"
 
-import { LIFESTYLE } from "@/lib/lifestyle"
+import { LifestyleImage } from "@/components/brand/lifestyle-image"
+import { LIFESTYLE, type LifestyleShot } from "@/lib/lifestyle"
 
 type PlatformCard = {
   id: string
   name: string
-  meta: string
+  role: string
   stats: string
-  piece: string
-  accent: string
-  lifestyle: string
-  lifestyleAlt: string
+  pieces: string
+  shot: LifestyleShot
+  alt: string
 }
 
 const platforms: PlatformCard[] = [
   {
     id: "unitree-g1",
     name: "Unitree G1",
-    meta: "Unitree · humanoid",
-    stats: "~127 cm · G1-class fit",
-    piece: "Signal collar / chest panel / fleet badge",
-    accent: "#C8F542",
-    lifestyle: LIFESTYLE.g1,
-    lifestyleAlt: "Unitree G1-class robot in night crosswalk fit",
+    role: "Primary pattern target",
+    stats: "132 cm · ~35 kg · 1320 × 450 × 200 mm",
+    pieces: "Starter kit, badge, chest panel, collar, cuffs",
+    shot: { src: LIFESTYLE.g1, position: "56% 40%", zoom: 1.1 },
+    alt: "G1-class robot dressed for a night crosswalk",
   },
   {
     id: "unitree-r1",
     name: "Unitree R1",
-    meta: "Unitree · humanoid",
-    stats: "R1-class hands · fleet fit",
-    piece: "Grip gloves / accessories",
-    accent: "#5CE8FF",
-    lifestyle: LIFESTYLE.r1,
-    lifestyleAlt: "Unitree R1-class robot in lobby concierge fit",
+    role: "Second pattern target",
+    stats: "123 cm · ~27–29 kg · 1230 × 357 × 190 mm",
+    pieces: "Grip gloves, cuff set (R1 size), universal straps",
+    shot: { src: LIFESTYLE.r1, position: "60% 40%", zoom: 1.1 },
+    alt: "R1-class robot in a lobby concierge look",
   },
   {
     id: "universal",
     name: "Universal",
-    meta: "Cross-chassis · demo",
-    stats: "Adjustable · multi-fit",
-    piece: "Harness / headband / apron / jacket",
-    accent: "#F5C518",
-    lifestyle: LIFESTYLE.sash,
-    lifestyleAlt: "Universal demo robot in event sash formal fit",
+    role: "Adjustable straps",
+    stats: "Webbing + buckles · R1 → G1 class and up",
+    pieces: "Jacket, apron, sash, vest, cape, epaulettes",
+    shot: { src: LIFESTYLE.sash, position: "52% 40%", zoom: 1.1 },
+    alt: "Robot in a formal look with an event sash",
   },
 ]
 
 export function PlatformGrid() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-      <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
+    <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.2em] text-primary uppercase">
-            Fit archive / 03 platforms
-          </p>
-          <h2 className="mt-3 max-w-sm font-heading text-4xl leading-[0.94] tracking-tight sm:text-5xl">
-            Dress the chassis. Keep the presence.
+          <p className="eyebrow text-primary">Built around real platforms</p>
+          <h2 className="mt-5 font-display text-5xl leading-[1] sm:text-6xl">
+            Made for the bots
+            <br />
+            already in your lobby.
           </h2>
         </div>
-        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground lg:justify-self-end">
-          Every silhouette starts with the machine that wears it. Lifestyle
-          stills show Robot Swag concepts in urban formal spaces — not OEM
-          photography, not manufacturer claims, and not production fit guides.
+        <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground">
+          Patterns start from public OEM envelopes for the Unitree G1 and R1,
+          then get refined on measured units. Everything else gets adjustable
+          webbing. Other platforms live in the{" "}
+          <Link href="/fit" className="text-foreground underline underline-offset-4">
+            Fit Archive
+          </Link>
+          . No OEM logos, no “official fit”.
         </p>
       </div>
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <div className="mt-14 grid gap-6 md:grid-cols-3">
         {platforms.map((platform) => (
           <Link
             key={platform.id}
-            href={`/shop?platform=${encodeURIComponent(platform.id)}`}
-            className="group overflow-hidden rounded-2xl border border-white/10 bg-[#10131A]/92 backdrop-blur-sm transition-transform hover:-translate-y-1"
+            href={`/shop?platform=${platform.id}`}
+            className="group flex flex-col"
           >
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#0d0f13]">
-              <Image
-                src={platform.lifestyle}
-                alt={platform.lifestyleAlt}
-                fill
-                sizes="(max-width: 1024px) 45vw, 280px"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+            <div className="relative overflow-hidden rounded-sm border border-white/10">
+              <LifestyleImage
+                shot={platform.shot}
+                alt={platform.alt}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="aspect-[4/5] w-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#10131A] via-transparent to-black/20" />
-              <span
-                className="absolute top-3 left-3 z-10 size-2 rounded-full"
-                style={{
-                  backgroundColor: platform.accent,
-                  boxShadow: `0 0 12px ${platform.accent}`,
-                }}
-              />
-              <span className="absolute right-3 bottom-3 font-mono text-[9px] tracking-[0.15em] text-white/55 uppercase">
-                urban lookbook
-              </span>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <p className="absolute bottom-5 left-5 font-display text-4xl">{platform.name}</p>
             </div>
-            <div className="space-y-1 p-3">
-              <p className="font-heading text-lg leading-none">{platform.name}</p>
-              <p className="text-[11px] text-muted-foreground">{platform.meta}</p>
-              <p className="pt-2 font-mono text-[10px] text-primary">{platform.stats}</p>
-              <p className="text-xs text-muted-foreground">{platform.piece}</p>
+            <div className="mt-4 space-y-1.5">
+              <p className="eyebrow text-[10px] text-primary">{platform.role}</p>
+              <p className="font-mono text-xs text-foreground/85">{platform.stats}</p>
+              <p className="text-[13px] text-muted-foreground">{platform.pieces}</p>
             </div>
           </Link>
         ))}

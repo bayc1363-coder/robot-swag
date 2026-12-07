@@ -36,6 +36,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
 
         <div className="relative z-10 flex min-h-full flex-col">
+          <p className="border-b border-white/8 bg-[#05060A]/90 px-4 py-2 text-center font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
+            Mock storefront — not for sale · Prototype concepts
+          </p>
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

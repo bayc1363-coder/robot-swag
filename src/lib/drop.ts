@@ -11,20 +11,20 @@ export type DropConcept = {
 }
 
 const platforms = ["Unitree G1", "Unitree R1", "Universal"]
-const categories = ["Essentials", "Corporate", "Hospitality", "Accessories"]
+const categories = ["Fleet Identity", "Front of House", "Event & Street", "Care & Fit"]
 const pieces = [
-  "Sensor Collar",
-  "Service Harness",
-  "Front-of-House Apron",
-  "Articulation Panel",
-  "Grip Glove Pair",
-  "Quiet-Step Covers",
+  "Collar Module",
+  "Role Sash",
+  "Waistcoat Shell",
+  "Numbered Chest Panel",
+  "Cuff Cover Pair",
+  "Accordion Knee Cuffs",
   "Protocol Jacket",
-  "Visor Headpiece",
+  "Epaulette Set",
 ]
 const taglines = [
   "A little presence for a very precise machine.",
-  "Looks intentional. Leaves the sensors alone.",
+  "Looks intentional. Stays below the sensor line.",
   "Public-space polish for a moving chassis.",
   "Soft layer, hard requirements.",
   "For the unit with somewhere to be.",
@@ -70,32 +70,8 @@ export function inventDrop(prompt: string): DropConcept {
     tagline: pick(taglines, seed >> 9),
     price,
     colorway: pick(colorways, seed >> 11),
-    print: "a role marker, sensor-clear seam map, and one tiny visor detail",
+    print: "a role marker, sensor keep-out seam map, and magnet quick-dress points",
     sku: `RS-LAB-${String(seed % 900 + 100)}`,
     why: `Built for ${vibe}. A small-batch robot-worn concept with clear demo intent — not a human tee with a robot printed on it.`,
-  }
-}
-
-export function parseModelDrop(raw: string, prompt: string): DropConcept | null {
-  try {
-    const jsonStart = raw.indexOf("{")
-    const jsonEnd = raw.lastIndexOf("}")
-    if (jsonStart === -1 || jsonEnd === -1) return null
-    const parsed = JSON.parse(raw.slice(jsonStart, jsonEnd + 1)) as Partial<DropConcept>
-    if (!parsed.name || !parsed.tagline) return null
-    const fallback = inventDrop(prompt)
-    return {
-      name: String(parsed.name),
-      category: String(parsed.category ?? fallback.category),
-      platform: String(parsed.platform ?? fallback.platform),
-      tagline: String(parsed.tagline),
-      price: Number(parsed.price) || fallback.price,
-      colorway: String(parsed.colorway ?? fallback.colorway),
-      why: String(parsed.why ?? fallback.why),
-      print: String(parsed.print ?? fallback.print),
-      sku: String(parsed.sku ?? fallback.sku),
-    }
-  } catch {
-    return null
   }
 }

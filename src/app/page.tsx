@@ -1,96 +1,129 @@
-import Image from "next/image"
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
 import { BotConnect } from "@/components/buyer/bot-connect"
-import { RobotLookbook } from "@/components/brand/robot-lookbook"
+import { CollectionsStrip } from "@/components/brand/collections-strip"
+import { LifestyleImage } from "@/components/brand/lifestyle-image"
+import { MachinePrinciples } from "@/components/brand/machine-principles"
 import { PlatformGrid } from "@/components/brand/platform-grid"
-import { ProductGrid } from "@/components/product/product-grid"
+import { ProductCard } from "@/components/product/product-card"
 import { Button } from "@/components/ui/button"
-import { HERO_LIFESTYLE } from "@/lib/lifestyle"
-import { products } from "@/lib/products"
+import { LIFESTYLE } from "@/lib/lifestyle"
+import { formatPrice, getProduct, products, sortByPlatform } from "@/lib/products"
 
 const marquee = [
-  "SENSOR SAFE",
-  "JOINT CLEARANCE",
-  "ROBOT WORN",
-  "DEMO ONLY",
-  "FIELD TESTED",
-  "NO WALLETS",
-  "NO PAYMENTS",
+  "Dress kits, not costumes",
+  "Under 60 seconds",
+  "Sensor keep-outs",
+  "Mesh at hot zones",
+  "Accordion joints",
+  "Own label only",
+  "Not PPE",
+  "Mock storefront",
 ]
 
-const featured = products[0]
+const dressSteps = [
+  { time: "0:00", label: "Fleet Badge", how: "Magnet to the chest plate" },
+  { time: "0:10", label: "Role Epaulettes", how: "Magnet to each shoulder shell" },
+  { time: "0:25", label: "Joint Cuffs ×4", how: "Hook-and-loop at knees and elbows" },
+  { time: "0:55", label: "Dressed", how: "Walk check, then into the lobby" },
+]
+
+const kit = getProduct("starter-dress-kit-g1")!
+const featured = sortByPlatform(products.filter((product) => product.slug !== kit.slug)).slice(0, 8)
 
 export default function HomePage() {
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-white/8">
-        <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-4 pt-10 pb-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="relative">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 pt-16 pb-20 sm:px-8 sm:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20 lg:pb-28">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-primary uppercase backdrop-blur-sm">
-              Robot wardrobe / drop 01
-            </p>
-            <h1 className="mt-5 font-heading text-[clamp(3.4rem,16vw,7.5rem)] leading-[0.82] font-bold tracking-[-0.05em] drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)]">
-              ROBOT
+            <p className="eyebrow text-primary">Robot Swag · Winter 26 prototypes</p>
+            <h1 className="mt-8 font-display text-[clamp(3.6rem,8.5vw,7.75rem)] leading-[0.9] text-balance drop-shadow-[0_2px_30px_rgba(0,0,0,0.6)]">
+              Dress kits
               <br />
-              SWAG
+              for <em className="text-primary">humanoids</em>.
             </h1>
-            <p className="mt-5 max-w-md text-lg text-pretty text-muted-foreground drop-shadow-[0_1px_12px_rgba(0,0,0,0.65)]">
-              Clothes and accessories for humanoid robots. You buy the fit;
-              your bot wears the room — night streets, lobbies, and formal
-              events.
+            <p className="mt-8 max-w-md text-xl leading-snug text-foreground/90">
+              Made for the bots already in your lobby.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+              Accessories-first and modular. Sensor-aware by design. Dressed in
+              under 60 seconds with magnets and webbing — built around the
+              Unitree G1 and R1 people actually own.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
-                className="h-12 px-6 text-base"
+                className="h-12 rounded-full px-7 text-[13px] tracking-[0.12em] uppercase"
                 render={<Link href="/shop" />}
               >
-                Shop for your bot
+                Shop dress kits
               </Button>
               <BotConnect />
             </div>
-            <p className="mt-4 max-w-md text-xs text-muted-foreground">
-              Humans buy today · bot accounts and agent checkout are coming
-              next. No wallet, no crypto, no payment in this demo.
+            <p className="mt-5 max-w-md text-xs leading-relaxed text-muted-foreground">
+              Humans buy for their bots today. Bot accounts come later — no
+              wallet, no crypto, no payment in this mock.
             </p>
 
-            <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
-              {HERO_LIFESTYLE.map((shot) => (
-                <figure
-                  key={shot.src}
-                  className="group relative overflow-hidden rounded-2xl border border-white/12 bg-black/30 shadow-lg shadow-black/30"
-                >
-                  <div className="relative aspect-[3/4]">
-                    <Image
-                      src={shot.src}
-                      alt={shot.caption}
-                      fill
-                      sizes="(max-width: 640px) 30vw, 140px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                  </div>
-                  <figcaption className="absolute inset-x-0 bottom-0 p-2 font-mono text-[8px] leading-tight tracking-[0.12em] text-primary uppercase sm:text-[9px]">
-                    {shot.label}
-                  </figcaption>
-                </figure>
+            <dl className="mt-14 grid max-w-lg grid-cols-3 border-t border-white/12 pt-6">
+              {[
+                ["< 60 s", "Dress time target"],
+                ["0", "Tools required"],
+                ["G1 · R1", "Patterned first"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dt className="font-display text-3xl">{value}</dt>
+                  <dd className="mt-1 text-[11px] text-muted-foreground">{label}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
 
-          <Link href={`/product/${featured.slug}`} className="block">
-            <RobotLookbook product={featured} />
-          </Link>
+          <div className="relative">
+            <figure className="relative overflow-hidden rounded-sm border border-white/12 shadow-2xl shadow-black/50">
+              <LifestyleImage
+                shot={{ src: LIFESTYLE.g1, position: "56% 45%", zoom: 1.05 }}
+                alt="G1-class robot crossing a wet street at night in a Robot Swag look"
+                sizes="(max-width: 1024px) 100vw, 560px"
+                priority
+                hoverZoom={false}
+                className="aspect-[4/5] w-full"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-white/80 uppercase">
+                  Look 01 · Night crosswalk
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.18em] text-primary uppercase">
+                  G1-class
+                </span>
+              </figcaption>
+            </figure>
+            <figure className="absolute -bottom-10 -left-10 hidden w-44 overflow-hidden rounded-sm border border-white/15 shadow-2xl shadow-black/60 lg:block xl:w-52">
+              <LifestyleImage
+                shot={{ src: LIFESTYLE.r1, position: "60% 35%", zoom: 1.2 }}
+                alt="R1-class robot as a lobby concierge"
+                sizes="208px"
+                hoverZoom={false}
+                className="aspect-[3/4] w-full"
+              />
+              <figcaption className="absolute bottom-2 left-3 font-mono text-[9px] tracking-[0.16em] text-white/85 uppercase">
+                Look 02 · Lobby
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <div className="overflow-hidden border-b border-white/8 bg-primary text-primary-foreground">
-        <p className="animate-marquee py-2 font-mono text-xs tracking-[0.22em] whitespace-nowrap uppercase">
+      <div className="overflow-hidden border-y border-white/10 bg-[#07080C]/80 backdrop-blur-sm">
+        <p className="animate-marquee py-4 font-display text-xl whitespace-nowrap text-foreground/85 italic">
           {Array.from({ length: 2 }).map((_, copy) => (
             <span key={copy}>
               {marquee.map((item) => (
-                <span key={`${copy}-${item}`} className="mx-4">
-                  {item} ·
+                <span key={`${copy}-${item}`} className="mx-6">
+                  {item}
+                  <span className="ml-12 text-primary not-italic">✦</span>
                 </span>
               ))}
             </span>
@@ -98,44 +131,114 @@ export default function HomePage() {
         </p>
       </div>
 
-      <PlatformGrid />
-      <ProductGrid intro="Nine demo pieces designed around Unitree G1-class geometry, Unitree R1, and Universal fit. Filter by platform, then choose the fit for your bot." />
+      <CollectionsStrip />
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-16 sm:px-6 lg:grid-cols-2">
-        <div className="rounded-3xl border border-white/8 bg-[#10131A]/92 p-6 backdrop-blur-sm sm:p-8">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
-            Manifesto
-          </p>
-          <h2 className="mt-3 font-heading text-3xl tracking-tight">
-            Built for machines that enter the room.
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Robot Swag is a playful fashion lab for humanoids: high-contrast,
-            slightly futuristic, and designed around the body that wears it.
-          </p>
-          <Button className="mt-6 h-11" render={<Link href="/about" />}>
-            Read the about
-          </Button>
+      <section className="border-y border-white/8 bg-[#07080C]/70 backdrop-blur-sm">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <Link href={`/product/${kit.slug}`} className="group relative block overflow-hidden rounded-sm border border-white/10">
+            <LifestyleImage
+              shot={{ src: LIFESTYLE.g1, position: "57% 30%", zoom: 1.5 }}
+              alt="Starter Dress Kit styled on a G1-class robot"
+              sizes="(max-width: 1024px) 100vw, 600px"
+              className="aspect-[5/6] w-full"
+            />
+            <span className="absolute top-4 left-4 rounded-full bg-primary px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-primary-foreground uppercase">
+              New · Prototype
+            </span>
+          </Link>
+          <div>
+            <p className="eyebrow text-primary">The hero kit · {kit.sku}</p>
+            <h2 className="mt-5 font-display text-5xl leading-[1] sm:text-6xl">
+              The Starter Dress Kit.
+            </h2>
+            <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+              {kit.description}
+            </p>
+            <ol className="mt-10 border-t border-white/10">
+              {dressSteps.map((step) => (
+                <li
+                  key={step.time}
+                  className="grid grid-cols-[4.5rem_1fr] items-baseline gap-4 border-b border-white/10 py-4"
+                >
+                  <span className="font-mono text-sm text-primary">{step.time}</span>
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                    <span className="text-[15px]">{step.label}</span>
+                    <span className="text-[13px] text-muted-foreground">{step.how}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <Button
+                className="h-12 rounded-full px-7 text-[13px] tracking-[0.12em] uppercase"
+                render={<Link href={`/product/${kit.slug}`} />}
+              >
+                View the kit — {formatPrice(kit.price)}
+              </Button>
+              <span className="text-xs text-muted-foreground">
+                Target time for one operator; timed on measured units only.
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="rounded-3xl border border-primary/20 bg-primary/8 p-6 backdrop-blur-sm sm:p-8">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
-            Compiler
-          </p>
-          <h2 className="mt-3 font-heading text-3xl tracking-tight">
-            Need a role-ready layer that does not exist yet?
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            The drop generator invents a robot-worn product from a deployment
-            brief. Mock mode is always available; an optional OpenAI-compatible
-            endpoint can power the live path later if you configure a provider.
-          </p>
-          <Button
-            variant="outline"
-            className="mt-6 h-11 border-primary/40"
-            render={<Link href="/drop" />}
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow text-primary">The prototypes</p>
+            <h2 className="mt-5 font-display text-5xl leading-[1] sm:text-6xl">
+              Pieces, not costumes.
+            </h2>
+          </div>
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
           >
-            Open the drop compiler
-          </Button>
+            Shop the full line <ArrowRight className="size-4" />
+          </Link>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
+          {featured.map((product) => (
+            <ProductCard key={product.slug} product={product} />
+          ))}
+        </div>
+      </section>
+
+      <MachinePrinciples />
+
+      <PlatformGrid />
+
+      <section className="mx-auto max-w-7xl px-5 pb-28 sm:px-8">
+        <div className="relative overflow-hidden rounded-sm border border-white/10">
+          <LifestyleImage
+            shot={{ src: LIFESTYLE.r1, position: "50% 40%" }}
+            alt="Robot concierge in a hotel lobby"
+            sizes="100vw"
+            hoverZoom={false}
+            className="absolute inset-0"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#07080C] via-[#07080C]/85 to-[#07080C]/20" />
+          <div className="relative max-w-xl px-8 py-20 sm:px-14 sm:py-24">
+            <p className="eyebrow text-primary">For fleets</p>
+            <h2 className="mt-5 font-display text-5xl leading-[1] sm:text-6xl">
+              Twelve bots.
+              <br />
+              One uniform.
+            </h2>
+            <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
+              Colourway programs for brands, numbered sets for fleets, and role
+              colours your visitors learn in a glance. Request a fitting and
+              we&apos;ll plan the kit around your units.
+            </p>
+            <Button
+              variant="outline"
+              className="mt-10 h-12 rounded-full border-white/25 bg-transparent px-7 text-[13px] tracking-[0.12em] uppercase"
+              render={<Link href="/fleets" />}
+            >
+              Explore fleet programs
+            </Button>
+          </div>
         </div>
       </section>
     </div>

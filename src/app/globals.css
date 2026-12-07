@@ -9,7 +9,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-space), var(--font-geist-sans), sans-serif;
+  --font-heading: var(--font-geist-sans), sans-serif;
+  --font-display: var(--font-serif), "Iowan Old Style", Georgia, serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -72,7 +73,7 @@
   --chart-3: #ff6a3d;
   --chart-4: #f5c518;
   --chart-5: #9aa0b0;
-  --radius: 0.9rem;
+  --radius: 0.375rem;
   --sidebar: #10131a;
   --sidebar-foreground: #f3f0e7;
   --sidebar-primary: #c8f542;
@@ -135,6 +136,33 @@
   .font-heading {
     font-family: var(--font-heading);
   }
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: rgb(200 245 66 / 85%);
+    color: #101408;
+  }
+}
+
+/* Small-caps mono label used for eyebrows, SKUs, and index numbers */
+.eyebrow {
+  font-family: var(--font-geist-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hairline {
+  border-color: rgb(243 240 231 / 12%);
+}
+
+.panel {
+  background: rgb(10 12 17 / 78%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 /* Slow parallax: fixed plate slightly oversized so scroll feels like depth */
@@ -162,5 +190,11 @@
 .animate-marquee {
   display: inline-block;
   min-width: 200%;
-  animation: marquee 22s linear infinite;
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }

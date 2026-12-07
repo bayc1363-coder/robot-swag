@@ -108,12 +108,12 @@ export default function CartPage() {
         className="mt-4 h-12 w-full text-base"
         disabled={items.length === 0}
         onClick={() =>
-          toast("No charge. Stripe is next.", {
-            description: "This MVP never collects a card.",
+          toast("Mock storefront — not for sale", {
+            description: "Prototype concepts only. No cards, no wallets, no charges.",
           })
         }
       >
-        Checkout — coming soon
+        Checkout (mock)
       </Button>
     </div>
   )

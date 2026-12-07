@@ -1,5 +1,6 @@
+import { PageHeader } from "@/components/layout/page-header"
 import { ProductGrid } from "@/components/product/product-grid"
-import { resolvePlatformParam } from "@/lib/products"
+import { products, resolveCollectionParam, resolvePlatformParam } from "@/lib/products"
 
 export const metadata = {
   title: "Shop",
@@ -8,16 +9,26 @@ export const metadata = {
 export default async function ShopPage({
   searchParams,
 }: {
-  searchParams: Promise<{ platform?: string }>
+  searchParams: Promise<{ platform?: string; collection?: string }>
 }) {
   const params = await searchParams
-  const initialPlatform = resolvePlatformParam(params.platform)
 
   return (
-    <ProductGrid
-      heading="Shop"
-      intro="Demo pieces, real attitude. Choose a Unitree G1, Unitree R1, or Universal line, open a fit, then park it in the local cart."
-      initialPlatform={initialPlatform}
-    />
+    <div>
+      <PageHeader
+        eyebrow={`Shop · ${products.length} prototypes`}
+        title={
+          <>
+            The <em className="text-primary">dress kit</em> line.
+          </>
+        }
+        lede="Accessories-first and modular, built around the Unitree G1 and R1 people actually own, with universal straps for everything else. Every SKU is a prototype — the cart is local and checkout is a toast."
+      />
+      <ProductGrid
+        key={`${params.collection ?? ""}:${params.platform ?? ""}`}
+        initialPlatform={resolvePlatformParam(params.platform)}
+        initialCollection={resolveCollectionParam(params.collection)}
+      />
+    </div>
   )
 }

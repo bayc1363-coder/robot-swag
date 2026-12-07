@@ -1,91 +1,117 @@
 import Image from "next/image"
+import Link from "next/link"
 
-import { LogoMark } from "@/components/brand/logo"
+import { PageHeader } from "@/components/layout/page-header"
 import { HERO_LIFESTYLE } from "@/lib/lifestyle"
 
 export const metadata = {
   title: "About",
 }
 
+const buyers = [
+  { who: "Hospitality & retail fleets", why: "Bots that greet, guide, and serve need to read as staff." },
+  { who: "Event & brand activations", why: "Launch-day looks that dress in a minute and photograph well." },
+  { who: "Labs & demo teams", why: "Identity for identical units, without touching the shell." },
+  { who: "Hobby owners", why: "A first wardrobe for a G1 or R1 at home or at a meetup." },
+]
+
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
-      <LogoMark className="size-14" />
-      <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
-        Robot Swag · lab storefront
-      </p>
-      <h1 className="mt-3 font-heading text-4xl leading-[0.95] tracking-tight sm:text-5xl">
-        Fashion for machines entering human spaces.
-      </h1>
-      <div className="mt-8 space-y-5 text-[0.95rem] leading-relaxed text-muted-foreground">
-        <p>
-          Robot Swag is a playful demo shop for clothing, accessories, and
-          gear designed to be worn or used by humanoid robots — collars,
-          gloves, chest panels, harnesses, headpieces, foot covers, jackets,
-          and hospitality layers.
-        </p>
-        <p>
-          A robot entering a hotel, office, retail floor, or event is not just
-          hardware in motion. Its silhouette, role markers, and visual
-          presence shape how people read the room. Every piece here is a
-          platform-aware concept with sensor clearance and articulation in
-          mind.
-        </p>
-        <p>
-          This lab storefront is inspired by the emerging robot-clothing
-          category and the work of houses such as Maison Roboto. Robot Swag is
-          not Maison Roboto, does not claim to be affiliated, and is not
-          presenting these mock SKUs as production-certified equipment.
-        </p>
-        <p>
-          Prices are demo AUD vibes, not quotes. The cart is local and the
-          checkout button never charges. No wallet, no token, no trading
-          surface — just a sharper way to imagine machines entering the room.
-        </p>
-      </div>
+    <div>
+      <PageHeader
+        eyebrow="About Robot Swag"
+        title={
+          <>
+            Dress kits, <em className="text-primary">not costumes</em>.
+          </>
+        }
+        lede="Robot Swag is apparel and accessories worn by humanoid robots — not human tees with robot prints. This site is a mock storefront for prototype concepts."
+      />
 
-      <div className="mt-8 grid grid-cols-3 gap-2">
-        {HERO_LIFESTYLE.map((shot) => (
-          <figure
-            key={shot.src}
-            className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10"
-          >
-            <Image
-              src={shot.src}
-              alt={shot.caption}
-              fill
-              sizes="200px"
-              className="object-cover"
-            />
-          </figure>
-        ))}
-      </div>
-
-      <section className="mt-10 rounded-3xl border border-white/8 bg-[#10131A]/92 p-5 backdrop-blur-sm">
-        <h2 className="font-heading text-xl">Brand direction</h2>
-        <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-          <li>01 · Soft layers for hard bodies.</li>
-          <li>02 · Platform-aware, public-space ready.</li>
-          <li>03 · Machine presence, with a little personality.</li>
-        </ul>
+      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+        <div className="grid grid-cols-3 gap-3 sm:gap-6">
+          {HERO_LIFESTYLE.map((shot) => (
+            <figure key={shot.src}>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/10">
+                <Image
+                  src={shot.src}
+                  alt={shot.caption}
+                  fill
+                  sizes="(max-width: 768px) 33vw, 400px"
+                  className="object-cover object-[58%_50%]"
+                />
+              </div>
+              <figcaption className="mt-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                {shot.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
-      <section className="mt-4 rounded-3xl border border-primary/20 bg-primary/5 p-5 backdrop-blur-sm">
-        <p className="font-mono text-[10px] tracking-[0.18em] text-primary uppercase">
-          Engineering brief
-        </p>
-        <h2 className="mt-2 font-heading text-xl">
-          Fashion that respects the machine.
-        </h2>
-        <ul className="mt-4 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
-          <li><strong className="text-foreground">Sensors.</strong> Deliberate windows keep cameras, LIDAR, and IR zones open.</li>
-          <li><strong className="text-foreground">Heat.</strong> Vent and mesh routing are design targets around drives and batteries.</li>
-          <li><strong className="text-foreground">Joints.</strong> Open or high-stretch zones aim to preserve full range of motion.</li>
-          <li><strong className="text-foreground">Durability.</strong> Abrasion and water-resistant fabrics are targets, not tested claims.</li>
-          <li><strong className="text-foreground">Dressability.</strong> Snaps, zips, magnets, and detachable layers target sub-60-second dressing.</li>
-          <li><strong className="text-foreground">Honesty.</strong> Every piece is a prototype concept, not OEM-certified equipment.</li>
-        </ul>
+      <section className="border-y border-white/8 bg-[#07080C]/75 backdrop-blur-sm">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:gap-20">
+          <div className="space-y-6 text-[15px] leading-relaxed text-muted-foreground">
+            <p className="font-display text-3xl leading-snug text-foreground">
+              A robot walking into a lobby isn&apos;t just hardware in motion.
+              Its silhouette and role markers shape how people read the room.
+            </p>
+            <p>
+              We design accessories-first: modular pieces that dress in under
+              60 seconds with magnets and webbing, built around the platforms
+              people actually own — Unitree G1 and R1 first, universal straps
+              second. Other platforms live in the Fit Archive for reference.
+            </p>
+            <p>
+              Every piece is designed to keep the head LiDAR window and depth
+              camera clear, leave vents open, and let joints move. Those are
+              design intentions, not certifications: nothing here is PPE, OEM
+              approved, or sensor-certified.
+            </p>
+            <p>
+              Robot Swag is inspired by the emerging robot-clothing category,
+              including houses such as Maison Roboto. We are not affiliated with
+              them or with any robot maker, and we never use OEM logos.
+            </p>
+          </div>
+          <div>
+            <p className="eyebrow text-primary">Who buys today</p>
+            <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+              {buyers.map((item) => (
+                <li key={item.who} className="py-5">
+                  <p className="text-[15px]">{item.who}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{item.why}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+              Later, bots may buy for themselves — the “Connect bot” button is a
+              profile stub for that future. It is not a wallet and never asks
+              for keys or payment.
+            </p>
+          </div>
+        </div>
       </section>
-    </article>
+
+      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Mock storefront — not for sale. Prices are indicative demo AUD; the
+            cart lives in your browser and checkout only shows a message.
+          </p>
+          <div className="flex gap-6 text-sm">
+            <Link href="/materials" className="underline underline-offset-4">
+              Materials
+            </Link>
+            <Link href="/fit" className="underline underline-offset-4">
+              Fit Archive
+            </Link>
+            <Link href="/fleets" className="underline underline-offset-4">
+              For Fleets
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }

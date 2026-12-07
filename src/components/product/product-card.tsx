@@ -1,61 +1,61 @@
 import Link from "next/link"
 
 import { ProductArt } from "@/components/product/product-art"
-import { Badge } from "@/components/ui/badge"
 import { lifestyleForProduct } from "@/lib/lifestyle"
-import { engineeringNotes, formatPrice, platformLabel, type Product } from "@/lib/products"
+import {
+  collectionLabel,
+  formatPrice,
+  platformLabel,
+  productPlatforms,
+  type Product,
+} from "@/lib/products"
 
-const badgeLabel = {
-  drop: "Drop 01",
-  limited: "Limited",
-  restock: "Restock",
-}
-
-export function ProductCard({ product }: { product: Product }) {
-  const lifestyle = lifestyleForProduct(product)
+export function ProductCard({ product, priority }: { product: Product; priority?: boolean }) {
+  const fits = productPlatforms(product).map(platformLabel).join(" · ")
 
   return (
-    <Link
-      href={`/product/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-white/8 bg-[#10131A]/92 backdrop-blur-sm transition-transform active:scale-[0.99]"
-    >
-      <div className="relative">
+    <Link href={`/product/${product.slug}`} className="group flex flex-col">
+      <div className="relative overflow-hidden rounded-sm border border-white/8">
         <ProductArt
           kind={product.kind}
           palette={product.palette}
-          lifestyleSrc={lifestyle}
-          lifestyleAlt={`${product.name} lifestyle`}
-          className="aspect-square w-full"
+          shot={lifestyleForProduct(product)}
+          lifestyleAlt={`${product.name} — lifestyle crop`}
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          priority={priority}
+          className="aspect-[4/5] w-full"
         />
-        {product.badge ? (
-          <Badge className="absolute top-3 left-3 bg-primary text-primary-foreground">
-            {badgeLabel[product.badge]}
-          </Badge>
-        ) : null}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
+        <div className="absolute top-3 left-3 flex gap-1.5">
+          <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] text-foreground uppercase backdrop-blur">
+            Prototype
+          </span>
+          {product.isNew ? (
+            <span className="rounded-full bg-primary px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] text-primary-foreground uppercase">
+              New
+            </span>
+          ) : null}
+        </div>
+        <span className="absolute right-3 bottom-3 font-mono text-[9px] tracking-[0.16em] text-white/70 uppercase">
+          Dress {product.dressTime}
+        </span>
       </div>
-      <div className="flex flex-1 flex-col gap-1 px-3.5 py-3">
-        <p className="font-mono text-[10px] tracking-[0.14em] text-primary uppercase">
-          {platformLabel(product.platform)} · {product.category}
-        </p>
-        <div className="flex items-baseline justify-between gap-2">
-          <h3 className="font-heading text-[0.95rem] leading-snug tracking-tight">
+      <div className="flex flex-1 flex-col gap-1.5 pt-4">
+        <p className="eyebrow text-[10px] text-primary/85">{collectionLabel(product.collection)}</p>
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="font-display text-[1.45rem] leading-[1.1] transition-colors group-hover:text-primary">
             {product.name}
           </h3>
-          <span className="shrink-0 font-mono text-sm text-primary">
+          <span className="shrink-0 font-mono text-sm text-foreground/90">
             {formatPrice(product.price)}
           </span>
         </div>
-        <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+        <p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
           {product.tagline}
         </p>
-        <div className="mt-2 space-y-1 border-t border-white/8 pt-2 font-mono text-[9px] leading-relaxed text-muted-foreground">
-          {engineeringNotes(product).slice(0, 2).map((note) => (
-            <p key={note} className="flex gap-1.5">
-              <span className="text-primary">+</span>
-              {note}
-            </p>
-          ))}
-        </div>
+        <p className="mt-auto pt-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground/80">
+          {fits}
+        </p>
       </div>
     </Link>
   )

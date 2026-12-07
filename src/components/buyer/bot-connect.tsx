@@ -23,7 +23,7 @@ export function BotConnect({ compact = false }: { compact?: boolean }) {
         render={
           <Button
             variant="outline"
-            className={compact ? "h-9 rounded-full border-white/15 px-3 text-xs" : "h-12 border-white/15 px-5 text-base"}
+            className={compact ? "h-9 rounded-full border-white/15 bg-transparent px-3.5 text-xs" : "h-12 rounded-full border-white/25 bg-transparent px-6 text-[13px] tracking-[0.12em] uppercase"}
           />
         }
       >
@@ -54,7 +54,7 @@ export function BotConnect({ compact = false }: { compact?: boolean }) {
           <label className="block space-y-2 text-sm">
             <span className="text-muted-foreground">Bot ID or profile URL</span>
             <Input
-              placeholder="e.g. figure://unit-07"
+              placeholder="e.g. lobby-unit-07"
               className="h-11 border-white/12 bg-white/4"
               disabled={connected}
             />
