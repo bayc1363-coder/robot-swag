@@ -44,7 +44,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <SiteFooter />
         </div>
         <CartSheet />
-        <Toaster theme="dark" position="top-center" />
+        <Toaster theme="dark" position="bottom-center" />
       </CartProvider>
     </ThemeProvider>
   )

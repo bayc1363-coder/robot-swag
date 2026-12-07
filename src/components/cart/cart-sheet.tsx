@@ -46,7 +46,7 @@ export function CartSheet() {
               <p className="max-w-xs text-sm text-muted-foreground">
                 Badges, epaulettes, cuffs — pick a piece and we will pretend to pack it.
               </p>
-              <Button render={<Link href="/shop" />} className="mt-2 h-11 px-4" onClick={() => setOpen(false)}>
+              <Button nativeButton={false} render={<Link href="/shop" />} className="mt-2 h-11 px-4" onClick={() => setOpen(false)}>
                 Shop the drop              </Button>
             </div>
           ) : (

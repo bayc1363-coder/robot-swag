@@ -54,6 +54,7 @@ export default function HomePage() {
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
+                nativeButton={false}
                 className="h-12 rounded-full px-7 text-[13px] tracking-[0.12em] uppercase"
                 render={<Link href="/shop" />}
               >
@@ -170,6 +171,7 @@ export default function HomePage() {
             </ol>
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Button
+                nativeButton={false}
                 className="h-12 rounded-full px-7 text-[13px] tracking-[0.12em] uppercase"
                 render={<Link href={`/product/${kit.slug}`} />}
               >
@@ -232,6 +234,7 @@ export default function HomePage() {
               we&apos;ll plan the kit around your units.
             </p>
             <Button
+              nativeButton={false}
               variant="outline"
               className="mt-10 h-12 rounded-full border-white/25 bg-transparent px-7 text-[13px] tracking-[0.12em] uppercase"
               render={<Link href="/fleets" />}

@@ -24,7 +24,7 @@ export default function CartPage() {
           <p className="mt-2 text-sm text-muted-foreground">
             Add a collar, a harness, or an invented concept.
           </p>
-          <Button className="mt-6 h-11" render={<Link href="/shop" />}>
+          <Button nativeButton={false} className="mt-6 h-11" render={<Link href="/shop" />}>
             Browse SKUs          </Button>
         </div>
       ) : (
