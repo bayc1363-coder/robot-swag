@@ -32,7 +32,7 @@ export function LifestyleImage({
           alt={alt}
           fill
           priority={priority}
-          sizes={sizes}
+          sizes={shot.zoom && shot.zoom > 1.4 ? "(max-width: 768px) 100vw, 1280px" : sizes}
           style={{ objectPosition: shot.position }}
           className={cn(
             "object-cover transition-transform duration-[1200ms] ease-out",

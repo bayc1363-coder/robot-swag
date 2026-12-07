@@ -163,7 +163,7 @@ export default function MaterialsPage() {
             </p>
             <div className="mt-10 overflow-hidden rounded-sm border border-white/10">
               <LifestyleImage
-                shot={{ src: LIFESTYLE.sash, position: "51% 22%", zoom: 1.9 }}
+                shot={{ src: LIFESTYLE.sash, position: "51% 32%", zoom: 1.5 }}
                 alt="Close crop of a robot head with the collar and sash kept well below it"
                 sizes="(max-width: 1024px) 100vw, 500px"
                 className="aspect-[4/3] w-full"

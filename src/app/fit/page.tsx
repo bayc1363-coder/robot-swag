@@ -115,7 +115,7 @@ export default function FitPage() {
                         <span className="mt-1 block text-xs text-muted-foreground">{platform.note}</span>
                       ) : null}
                     </td>
-                    <td className="py-4 pr-6 font-mono text-xs">{platform.height}</td>
+                    <td className="py-4 pr-6 font-mono text-xs whitespace-nowrap">{platform.height}</td>
                     <td className="py-4 pr-6 font-mono text-xs">{platform.mass}</td>
                     <td className="py-4 pr-6 font-mono text-xs">{platform.envelope}</td>
                     <td className="py-4 pr-6 text-xs text-muted-foreground">{platform.source}</td>
@@ -189,7 +189,7 @@ export default function FitPage() {
             <ol className="grid gap-6 sm:grid-cols-2">
               {method.map((step, index) => (
                 <li key={step} className="flex gap-4">
-                  <span className="font-display text-3xl text-primary">0{index + 1}</span>
+                  <span className="w-10 shrink-0 font-display text-3xl text-primary">0{index + 1}</span>
                   <p className="pt-1.5 text-sm leading-relaxed text-muted-foreground">{step}</p>
                 </li>
               ))}

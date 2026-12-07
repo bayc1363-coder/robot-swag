@@ -59,7 +59,7 @@ export default function FleetsPage() {
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {colourways.map((item) => (
             <div key={item.name} className="group">
-              <div className="flex aspect-[4/5] overflow-hidden rounded-sm border border-white/10">
+              <div className="flex aspect-[5/4] overflow-hidden rounded-sm border border-white/10">
                 {item.swatches.map((swatch, index) => (
                   <span
                     key={swatch}

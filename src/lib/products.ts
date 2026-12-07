@@ -571,7 +571,8 @@ export function engineeringNotes(product: Product): string[] {
 export function splitNote(note: string) {
   const index = note.indexOf(":")
   if (index === -1) return { label: "", text: note }
-  return { label: note.slice(0, index), text: note.slice(index + 1).trim() }
+  const text = note.slice(index + 1).trim()
+  return { label: note.slice(0, index), text: text.charAt(0).toUpperCase() + text.slice(1) }
 }
 
 export function platformLabel(id: ProductPlatform) {

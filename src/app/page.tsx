@@ -90,8 +90,8 @@ export default function HomePage() {
                 hoverZoom={false}
                 className="aspect-[4/5] w-full"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/30" />
+              <figcaption className="absolute inset-x-0 top-0 flex items-start justify-between p-5">
                 <span className="font-mono text-[10px] tracking-[0.18em] text-white/80 uppercase">
                   Look 01 · Night crosswalk
                 </span>
