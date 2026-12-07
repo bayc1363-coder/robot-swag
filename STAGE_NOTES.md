@@ -4,6 +4,8 @@ Destination requested by owner: `C:\Users\bocst\projects\robot-swag`
 
 ## Current stage
 
+2026-12-07: Dec 2026 refresh per REFRESH-BRIEF — "Dress kits, not costumes". Catalog regrouped into 4 collections (Fleet Identity, Front of House, Event & Street, Care & Fit) via a `collection` field + shop filter; 5 new prototype SKUs (Starter Dress Kit G1, Role Epaulette Pair, Joint Cuff Set, Drizzle Cape, Event Vest) on top of the existing 9; new `/fit`, `/materials`, `/fleets` routes; editorial redesign keeping the urban night parallax and lifestyle stills; sitewide "Mock storefront — not for sale. Prototype concepts." footer; drop API made offline-only.
+
 2026-09-17: Unitree G1/R1 catalog alignment — hero filters/home grid are Unitree G1 + Unitree R1 + Universal; fleet badge SKU added; Optimus/Figure/Atlas demoted from storefront heroes.
 
 Robot-worn fashion + mobile storefront MVP shipped on `main`.

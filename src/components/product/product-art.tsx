@@ -1,6 +1,7 @@
 import type { JSX } from "react"
-import Image from "next/image"
 
+import { LifestyleImage } from "@/components/brand/lifestyle-image"
+import type { LifestyleShot } from "@/lib/lifestyle"
 import type { ProductKind } from "@/lib/products"
 
 type Palette = { bg: string; cloth: string; accent: string; ink: string }
@@ -9,29 +10,30 @@ type ArtProps = {
   palette: Palette
   className?: string
   /** When set, prefer a lifestyle still over SVG product art. */
-  lifestyleSrc?: string | null
+  shot?: LifestyleShot | null
   lifestyleAlt?: string
+  sizes?: string
+  priority?: boolean
 }
 
 export function ProductArt({
   kind,
   palette,
   className,
-  lifestyleSrc,
+  shot,
   lifestyleAlt = "Robot-worn lifestyle still",
+  sizes = "(max-width: 768px) 100vw, 480px",
+  priority,
 }: ArtProps) {
-  if (lifestyleSrc) {
+  if (shot) {
     return (
-      <div className={`relative overflow-hidden ${className ?? ""}`} style={{ background: palette.bg }}>
-        <Image
-          src={lifestyleSrc}
-          alt={lifestyleAlt}
-          fill
-          sizes="(max-width: 768px) 100vw, 420px"
-          className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
-      </div>
+      <LifestyleImage
+        shot={shot}
+        alt={lifestyleAlt}
+        sizes={sizes}
+        priority={priority}
+        className={className}
+      />
     )
   }
   const Art = artByKind[kind]
@@ -99,7 +101,7 @@ function Headband({ palette }: { palette: Palette }) {
     <path d="M30 106h162" stroke={palette.ink} strokeWidth="3" opacity="0.6" />
     <path d="M77 69 94 44M148 69l-17-25" stroke={palette.accent} strokeWidth="5" />
     <circle cx="94" cy="42" r="5" fill={palette.accent} /><circle cx="131" cy="42" r="5" fill={palette.accent} />
-    <text x="110" y="165" textAnchor="middle" fill={palette.ink} fontFamily="ui-monospace,monospace" fontSize="11" letterSpacing="2">SENSOR CLEAR</text>
+    <text x="110" y="165" textAnchor="middle" fill={palette.ink} fontFamily="ui-monospace,monospace" fontSize="11" letterSpacing="2">KEEP-OUT</text>
   </g></Frame>
 }
 
@@ -153,6 +155,65 @@ function BadgeArt({ palette }: { palette: Palette }) {
   )
 }
 
+function Kit({ palette }: { palette: Palette }) {
+  return <Frame palette={palette}><g transform="translate(50 62)">
+    <rect x="10" y="40" width="200" height="140" rx="10" fill={palette.cloth} stroke={palette.accent} strokeWidth="4" />
+    <path d="M10 76h200" stroke={palette.ink} strokeOpacity="0.35" strokeWidth="2" />
+    <rect x="30" y="94" width="52" height="40" rx="6" fill="#0A0E13" stroke={palette.accent} strokeWidth="3" />
+    <text x="56" y="119" textAnchor="middle" fill={palette.accent} fontFamily="ui-monospace,monospace" fontSize="11">07</text>
+    <path d="M100 100h36l10 12h-56zM152 100h36l10 12h-56z" fill={palette.accent} />
+    <path d="M98 140c8-10 20-10 28 0M150 140c8-10 20-10 28 0" fill="none" stroke={palette.ink} strokeWidth="5" />
+    <path d="M98 150c8-10 20-10 28 0M150 150c8-10 20-10 28 0" fill="none" stroke={palette.ink} strokeWidth="5" opacity="0.6" />
+    <text x="110" y="62" textAnchor="middle" fill={palette.ink} fontFamily="ui-monospace,monospace" fontSize="10" letterSpacing="2">STARTER KIT · &lt;60 S</text>
+    <text x="110" y="214" textAnchor="middle" fill={palette.accent} fontFamily="ui-monospace,monospace" fontSize="10" letterSpacing="2">BADGE / EPAULETTES / CUFFS</text>
+  </g></Frame>
+}
+
+function Epaulette({ palette }: { palette: Palette }) {
+  return <Frame palette={palette}><g transform="translate(40 96)">
+    <path d="M14 60c0-22 18-34 46-34h52l8 20-8 34H60c-28 0-46-6-46-20z" fill={palette.cloth} stroke={palette.accent} strokeWidth="4" />
+    <path d="M226 60c0-22-18-34-46-34h-52l-8 20 8 34h52c28 0 46-6 46-20z" fill={palette.cloth} stroke={palette.accent} strokeWidth="4" />
+    <path d="M36 50h64M36 64h64M140 50h64M140 64h64" stroke={palette.accent} strokeWidth="4" />
+    <circle cx="108" cy="54" r="5" fill={palette.ink} /><circle cx="132" cy="54" r="5" fill={palette.ink} />
+    <text x="120" y="140" textAnchor="middle" fill={palette.ink} fontFamily="ui-monospace,monospace" fontSize="11" letterSpacing="2">ROLE / PAIR</text>
+  </g></Frame>
+}
+
+function Cuff({ palette }: { palette: Palette }) {
+  const cuff = (x: number) => (
+    <g key={x} transform={`translate(${x} 0)`}>
+      <rect x="0" y="30" width="56" height="130" rx="10" fill={palette.cloth} stroke={palette.accent} strokeWidth="4" />
+      {[62, 78, 94, 110, 126].map((y) => (
+        <path key={y} d={`M4 ${y}l24 8 24-8`} fill="none" stroke={palette.ink} strokeWidth="3" opacity="0.7" />
+      ))}
+    </g>
+  )
+  return <Frame palette={palette}><g transform="translate(36 62)">
+    {[0, 64, 128, 192].map(cuff)}
+    <text x="124" y="200" textAnchor="middle" fill={palette.accent} fontFamily="ui-monospace,monospace" fontSize="10" letterSpacing="2">ACCORDION · G1 / R1</text>
+  </g></Frame>
+}
+
+function Cape({ palette }: { palette: Palette }) {
+  return <Frame palette={palette}><g transform="translate(50 48)">
+    <path d="M80 30h60l20 14 50 156c-60 22-140 22-200 0L60 44z" fill={palette.cloth} stroke={palette.accent} strokeWidth="4" />
+    <path d="M80 30c10 22 50 22 60 0" fill="none" stroke={palette.ink} strokeWidth="5" />
+    <path d="M90 120h40M86 136h48M82 152h56" stroke={palette.accent} strokeWidth="3" strokeDasharray="6 6" />
+    <circle cx="66" cy="50" r="5" fill={palette.accent} /><circle cx="154" cy="50" r="5" fill={palette.accent} />
+    <text x="110" y="248" textAnchor="middle" fill={palette.accent} fontFamily="ui-monospace,monospace" fontSize="10" letterSpacing="2">SPLASH COVER</text>
+  </g></Frame>
+}
+
+function Vest({ palette }: { palette: Palette }) {
+  return <Frame palette={palette}><g transform="translate(62 46)">
+    <path d="M50 24h26c4 20 40 20 44 0h26l26 46-10 30v110H34V100L24 70z" fill={palette.cloth} stroke={palette.ink} strokeWidth="4" />
+    <path d="M98 44v166" stroke={palette.ink} strokeWidth="3" opacity="0.6" />
+    <path d="M34 186h128" stroke={palette.accent} strokeWidth="8" />
+    <path d="M34 168h128" stroke={palette.ink} strokeWidth="3" strokeDasharray="4 5" opacity="0.6" />
+    <text x="98" y="250" textAnchor="middle" fill={palette.cloth} fontFamily="ui-monospace,monospace" fontSize="10" letterSpacing="2">STYLE ONLY · NOT PPE</text>
+  </g></Frame>
+}
+
 const artByKind: Record<ProductKind, (props: { palette: Palette }) => JSX.Element> = {
   collar: Collar,
   "chest-panel": ChestPanel,
@@ -163,4 +224,9 @@ const artByKind: Record<ProductKind, (props: { palette: Palette }) => JSX.Elemen
   jacket: Jacket,
   apron: Apron,
   badge: BadgeArt,
+  kit: Kit,
+  epaulette: Epaulette,
+  cuff: Cuff,
+  cape: Cape,
+  vest: Vest,
 }

@@ -1,8 +1,9 @@
+import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { ProductDetail } from "@/components/product/product-detail"
 import { ProductCard } from "@/components/product/product-card"
-import { getProduct, products } from "@/lib/products"
+import { collectionLabel, getProduct, products } from "@/lib/products"
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }))
@@ -31,17 +32,36 @@ export default async function ProductPage({
   const product = getProduct(slug)
   if (!product) notFound()
 
-  const related = products.filter((item) => item.slug !== product.slug).slice(0, 4)
+  const others = products.filter((item) => item.slug !== product.slug)
+  const related = [
+    ...others.filter((item) => item.collection === product.collection),
+    ...others.filter((item) => item.collection !== product.collection),
+  ].slice(0, 4)
 
   return (
-    <div className="pb-16">
+    <div>
       <ProductDetail product={product} />
-      <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="font-heading text-2xl tracking-tight">Also in the bay</h2>
-        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {related.map((item) => (
-            <ProductCard key={item.slug} product={item} />
-          ))}
+      <section className="border-t border-white/8 bg-[#07080C]/55">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow text-primary">Complete the kit</p>
+              <h2 className="mt-4 font-display text-4xl sm:text-5xl">
+                More from {collectionLabel(product.collection)}
+              </h2>
+            </div>
+            <Link
+              href={`/shop?collection=${product.collection}`}
+              className="hidden text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline sm:block"
+            >
+              View collection
+            </Link>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
+            {related.map((item) => (
+              <ProductCard key={item.slug} product={item} />
+            ))}
+          </div>
         </div>
       </section>
     </div>

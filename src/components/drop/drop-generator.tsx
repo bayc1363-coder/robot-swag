@@ -12,8 +12,8 @@ import type { DropConcept } from "@/lib/drop"
 
 const prompts = [
   "hotel concierge robot, quiet navy collar",
-  "corporate demo unit, high-vis sash for Unitree G1",
-  "showroom robot, soft headpiece that clears cameras",
+  "event unit, role sash for Unitree G1",
+  "showroom robot, epaulettes in brand colours",
   "service robot apron for a very busy lobby",
 ]
 
@@ -21,7 +21,6 @@ export function DropGenerator() {
   const { addItem } = useCart()
   const [prompt, setPrompt] = useState(prompts[0])
   const [loading, setLoading] = useState(false)
-  const [source, setSource] = useState<"mock" | "model" | null>(null)
   const [concept, setConcept] = useState<DropConcept | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -35,12 +34,8 @@ export function DropGenerator() {
         body: JSON.stringify({ prompt }),
       })
       if (!response.ok) throw new Error("Drop compiler stalled")
-      const data = (await response.json()) as {
-        source: "mock" | "model"
-        concept: DropConcept
-      }
+      const data = (await response.json()) as { concept: DropConcept }
       setConcept(data.concept)
-      setSource(data.source)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not invent a drop")
     } finally {
@@ -51,7 +46,7 @@ export function DropGenerator() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <p className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
-        Drop compiler · mock by default
+        Drop compiler · mock only
       </p>
       <h1 className="mt-3 font-heading text-4xl leading-[0.95] tracking-tight sm:text-5xl">
         Invent a robot-worn concept
@@ -59,7 +54,7 @@ export function DropGenerator() {
       <p className="mt-4 max-w-xl text-muted-foreground">
         No API key needed. This page fabricates a limited piece from your
         deployment brief. It is about gear for robots, not robot graphics for
-        humans. Mock mode is the default (keyless, offline). An optional OpenAI-compatible live path activates only when configured in env.
+        humans. Fully offline and deterministic — no model, no external API.
       </p>
 
       <div className="mt-8 space-y-3">
@@ -97,7 +92,7 @@ export function DropGenerator() {
         <article className="mt-8 overflow-hidden rounded-3xl border border-primary/25 bg-[#10131A]">
           <div className="flex items-center justify-between border-b border-white/8 px-5 py-3">
             <span className="font-mono text-[11px] tracking-[0.18em] text-primary uppercase">
-              {source === "model" ? "Model drop" : "Mock drop"}
+              Mock drop
             </span>
             <span className="font-mono text-xs text-muted-foreground">{concept.sku}</span>
           </div>

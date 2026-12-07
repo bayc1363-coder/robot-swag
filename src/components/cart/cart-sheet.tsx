@@ -44,9 +44,9 @@ export function CartSheet() {
               <ShoppingBag className="size-8 text-primary" />
               <p className="font-heading text-lg">No swag yet</p>
               <p className="max-w-xs text-sm text-muted-foreground">
-                Collars, panels, harnesses — pick a layer and we will pretend to ship it.
+                Badges, epaulettes, cuffs — pick a piece and we will pretend to pack it.
               </p>
-              <Button render={<Link href="/shop" />} className="mt-2 h-11 px-4" onClick={() => setOpen(false)}>
+              <Button nativeButton={false} render={<Link href="/shop" />} className="mt-2 h-11 px-4" onClick={() => setOpen(false)}>
                 Shop the drop              </Button>
             </div>
           ) : (
@@ -138,16 +138,15 @@ export function CartSheet() {
             className="h-12 w-full text-base"
             disabled={items.length === 0}
             onClick={() => {
-              toast("Checkout is still a prototype", {
-                description:
-                  "No cards, no wallets, no charges. Stripe + Printful are next.",
+              toast("Mock storefront — not for sale", {
+                description: "Prototype concepts only. No cards, no wallets, no charges.",
               })
             }}
           >
-            Checkout — coming soon
+            Checkout (mock)
           </Button>
           <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
-            Local cart only. We never ask for payment on this MVP.
+            Local cart only. This mock never asks for payment.
           </p>
         </SheetFooter>
       </SheetContent>

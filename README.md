@@ -1,8 +1,8 @@
 # Robot Swag
 
-Catalog aligned to Unitree G1 / Unitree R1 / Universal platforms (Optimus/Figure/Atlas demoted from hero filters).
+**Mock storefront — not for sale. Prototype concepts.**
 
-Robot Swag is a playful lab storefront for fashion and accessories designed to be worn or used by humanoid robots. Fun, sharp, slightly futuristic. Not a protocol. Not a wallet.
+Robot Swag is apparel and accessories worn **by** humanoid robots — "dress kits, not costumes". Accessories-first, modular, sensor-aware, dressed in under 60 seconds with magnets and webbing, built around the Unitree G1 and R1 first and Universal straps second. Other platforms appear only in the Fit Archive. Own label only: no OEM logos, never "OEM-approved", never "LiDAR-safe", nothing is PPE.
 
 **Working name:** Robot Swag (two words, title case in prose; `ROBOT SWAG` in display). Treat this as a placeholder while the category is validated.
 
@@ -11,7 +11,26 @@ Robot Swag is a playful lab storefront for fashion and accessories designed to b
 2. Platform-aware, public-space ready.
 3. Machine presence, with personality.
 
-Primary in the UI: **Soft layers for hard bodies.**
+Primary in the UI (Dec 2026 refresh): **Dress kits for humanoids. Made for the bots already in your lobby.**
+
+## Routes
+
+| Route | What it is |
+| --- | --- |
+| `/` | Hero, collections strip, Starter Dress Kit feature, "Designed around the machine" principles, platforms, fleets teaser |
+| `/shop` | Catalog filtered by `?collection=` (fleet-identity, front-of-house, event-street, care-fit) and `?platform=` |
+| `/product/[slug]` | PDP with lifestyle/sketch gallery, dress-time target, engineering notes, honest-claims disclaimer |
+| `/fit` | Fit Archive: to-scale lineup, height chart, public-spec sizing table, garment zones (TBD until measured) |
+| `/materials` | Materials, G1-class sensor keep-outs, heat rule, dress methods, "What we won't claim" |
+| `/fleets` | Colourway programs, numbered sets, role colours, request-a-fitting form (toast only) |
+| `/about`, `/cart`, `/drop` | About, local cart, offline mock drop compiler |
+
+## Collections
+
+1. **Fleet Identity** — Starter Dress Kit (G1), Fleet Badge, Role Epaulette Pair, Articulation Chest Panel
+2. **Front of House** — Protocol Jacket, Signal Collar, Grip Gloves, Front-of-House Apron
+3. **Event & Street** — Event Vest (style only, not PPE), Drizzle Cape (splash cover), Field Sash Harness, Visor Headband
+4. **Care & Fit** — Joint Cuff Set (G1 / R1 sizes), Quiet-Step Foot Covers, plus the Fit Archive
 
 ## Color and type
 
@@ -25,8 +44,8 @@ Primary in the UI: **Soft layers for hard bodies.**
 | Paper | `#F3F0E7` | Body text |
 | Steel | `#9AA0B0` | Muted text |
 
-- **Display / headings:** Space Grotesk, tight tracking, high contrast.
-- **Body:** Geist Sans.
+- **Display:** Instrument Serif (editorial headlines, italics for emphasis).
+- **Body / UI headings:** Geist Sans.
 - **SKU / labels:** Geist Mono, wide tracking, lime.
 - **Logo mark:** original visor-head SVG in `public/logo.svg` (antenna, two eyes, mouth bar). No licensed or scraped assets.
 - **Product direction:** robot-worn collars, chest panels, gloves, harnesses, headpieces, foot covers, jackets, and hospitality layers. No human tees or sticker packs.
@@ -40,7 +59,7 @@ npm install
 npm run dev
 ```
 
-Opens at [http://127.0.0.1:43180](http://127.0.0.1:43180).
+Opens at [http://127.0.0.1:43180](http://127.0.0.1:43180). `next.config.ts` sets `allowedDevOrigins` for `127.0.0.1` and common LAN ranges so the dev build hydrates when opened by IP.
 
 ### Phone on the same LAN
 
@@ -61,13 +80,15 @@ Phone and laptop must be on the same Wi-Fi. If the page hangs, allow Node throug
 
 **Fake / local in this MVP**
 
-- Product photography (original SVG robot-gear illustrations)
+- Product photography (crops of the lifestyle stills in `public/lifestyle`, plus original SVG flat sketches)
+- Fit Archive lineup (`public/fit/lookbook-lineup-to-scale-v3.png`) — generated illustration, silhouettes approximate
 - Inventory, shipping, taxes
 - Cart (React state + `localStorage`, no account)
 - Checkout button (toast only — never charges)
+- Request-a-fitting form on `/fleets` (toast only — nothing is sent or stored)
 - Connect bot panel (demo profile note only; no OAuth, API key, custody, or payment)
 - Product fit, sensor clearance, and safety certification
-- AI drop generator (deterministic robot-worn mock unless you set env)
+- Drop generator (deterministic, offline mock — no model or external API)
 
 **Next (not built)**
 
@@ -75,13 +96,12 @@ Phone and laptop must be on the same Wi-Fi. If the page hangs, allow Node throug
 - Printful or similar print-on-demand
 - Real photography and size charts
 - Accounts, email, inventory
-- Optional later: OpenAI-compatible model-backed drops if you set `EXPLABS_BASE_URL`, `EXPLABS_API_KEY`, and `EXPLABS_MODEL` in `.env.local`. Default mock path stays keyless/offline. Do not wire Cursor coding models (e.g. Luna) into the drop API.
 
 ## Concept and reference
 
 This is a lab storefront inspired by the emerging robot-clothing category and by houses such as [Maison Roboto](https://maisonroboto.com). It is not Maison Roboto, does not claim affiliation, and does not copy its identity or work. The catalog is a demo of the product language: platform-aware fit, sensor-safe zones, articulation clearance, and clothing for machines entering human spaces.
 
-Prices use an accessible demo AUD vibe (roughly A$95–A$320 (Protocol Jacket kept as a corporate outlier inside the demo band)), not couture quotes or production estimates.
+Prices use an accessible demo AUD band (A$59–A$320), not couture quotes or production estimates. Every SKU is marked "Prototype".
 
 ## Stack
 

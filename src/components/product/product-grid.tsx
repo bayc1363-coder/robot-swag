@@ -3,95 +3,131 @@
 import { useState } from "react"
 
 import { ProductCard } from "@/components/product/product-card"
+import { cn } from "@/lib/utils"
 import {
-  categories,
+  collections,
+  getCollection,
+  matchesPlatform,
   platforms,
   products,
-  type ProductCategory,
+  sortByPlatform,
+  type ProductCollection,
   type ProductPlatform,
 } from "@/lib/products"
 
+function syncUrl(collection: ProductCollection | "all", platform: ProductPlatform | "all") {
+  const params = new URLSearchParams()
+  if (collection !== "all") params.set("collection", collection)
+  if (platform !== "all") params.set("platform", platform)
+  const query = params.toString()
+  window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname)
+}
+
 export function ProductGrid({
-  heading = "The chassis",
-  intro,
   initialPlatform = "all",
+  initialCollection = "all",
 }: {
-  heading?: string
-  intro?: string
   initialPlatform?: ProductPlatform | "all"
+  initialCollection?: ProductCollection | "all"
 }) {
-  const [category, setCategory] = useState<ProductCategory | "all">("all")
+  const [collection, setCollection] = useState<ProductCollection | "all">(initialCollection)
   const [platform, setPlatform] = useState<ProductPlatform | "all">(initialPlatform)
-  const visible = products.filter(
-    (product) =>
-      (category === "all" || product.category === category) &&
-      (platform === "all" || product.platform === platform)
+
+  const byPlatform = products.filter((product) => matchesPlatform(product, platform))
+  const visible = sortByPlatform(
+    byPlatform.filter((product) => collection === "all" || product.collection === collection)
   )
+  const active = collection === "all" ? null : getCollection(collection)
+
+  const chooseCollection = (next: ProductCollection | "all") => {
+    setCollection(next)
+    syncUrl(next, platform)
+  }
+  const choosePlatform = (next: ProductPlatform | "all") => {
+    setPlatform(next)
+    syncUrl(collection, next)
+  }
+
+  const tabs: { id: ProductCollection | "all"; label: string; index: string }[] = [
+    { id: "all", label: "All", index: "00" },
+    ...collections.map(({ id, label, index }) => ({ id, label, index })),
+  ]
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="font-heading text-3xl tracking-tight">{heading}</h2>
-          {intro ? (
-            <p className="mt-2 max-w-lg text-sm text-muted-foreground">{intro}</p>
-          ) : null}
+    <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+      <div className="border-y border-white/10">
+        <div className="-mb-px flex gap-x-8 overflow-x-auto">
+          {tabs.map((tab) => {
+            const count =
+              tab.id === "all"
+                ? byPlatform.length
+                : byPlatform.filter((product) => product.collection === tab.id).length
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => chooseCollection(tab.id)}
+                className={cn(
+                  "flex shrink-0 items-baseline gap-2 border-b py-5 text-sm transition-colors",
+                  collection === tab.id
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <span className="font-mono text-[10px] text-primary/70">{tab.index}</span>
+                {tab.label}
+                <span className="font-mono text-[10px] text-muted-foreground">({count})</span>
+              </button>
+            )
+          })}
         </div>
-        <p className="font-mono text-xs text-muted-foreground">
-          {visible.length} SKU{visible.length === 1 ? "" : "s"}
-        </p>
       </div>
 
-      <div className="mt-5">
-        <p className="mb-2 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
-          Line
-        </p>
-        <div className="flex gap-2 overflow-x-auto pb-2">
-        {categories.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setCategory(item.id)}
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-sm ${
-              category === item.id
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-white/12 text-muted-foreground"
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div className="flex flex-col gap-6 py-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-h-[3.5rem] max-w-xl">
+          {active ? (
+            <>
+              <p className="font-display text-3xl leading-tight">{active.short}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{active.blurb}</p>
+            </>
+          ) : (
+            <>
+              <p className="font-display text-3xl leading-tight">Every prototype, four collections.</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Unitree G1 and R1 first, Universal second. Every piece dresses with
+                magnets, webbing, or hook-and-loop — no tools.
+              </p>
+            </>
+          )}
         </div>
-      </div>
-      <div className="mt-3">
-        <p className="mb-2 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
-          Platform
-        </p>
-        <div className="flex gap-2 overflow-x-auto pb-2">
-        {platforms.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setPlatform(item.id)}
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-sm ${
-              platform === item.id
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-white/12 text-muted-foreground"
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="eyebrow mr-2 text-muted-foreground">Platform</span>
+          {platforms.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => choosePlatform(item.id)}
+              className={cn(
+                "rounded-full border px-3.5 py-1.5 text-[13px] transition-colors",
+                platform === item.id
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-white/15 text-muted-foreground hover:border-white/35 hover:text-foreground"
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-10 text-sm text-muted-foreground">          Nothing in this bay. Try another filter.
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          Nothing in this combination yet. Try another platform.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {visible.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+        <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
+          {visible.map((product, index) => (
+            <ProductCard key={product.slug} product={product} priority={index < 4} />
           ))}
         </div>
       )}

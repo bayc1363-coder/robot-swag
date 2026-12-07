@@ -24,7 +24,7 @@ export default function CartPage() {
           <p className="mt-2 text-sm text-muted-foreground">
             Add a collar, a harness, or an invented concept.
           </p>
-          <Button className="mt-6 h-11" render={<Link href="/shop" />}>
+          <Button nativeButton={false} className="mt-6 h-11" render={<Link href="/shop" />}>
             Browse SKUs          </Button>
         </div>
       ) : (
@@ -108,12 +108,12 @@ export default function CartPage() {
         className="mt-4 h-12 w-full text-base"
         disabled={items.length === 0}
         onClick={() =>
-          toast("No charge. Stripe is next.", {
-            description: "This MVP never collects a card.",
+          toast("Mock storefront — not for sale", {
+            description: "Prototype concepts only. No cards, no wallets, no charges.",
           })
         }
       >
-        Checkout — coming soon
+        Checkout (mock)
       </Button>
     </div>
   )

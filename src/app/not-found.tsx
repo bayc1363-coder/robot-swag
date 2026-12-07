@@ -13,7 +13,7 @@ export default function NotFound() {
       <p className="mt-3 text-sm text-muted-foreground">
         This SKU wandered off the chassis. Try the shop.
       </p>
-      <Button className="mt-6 h-11" render={<Link href="/shop" />}>
+      <Button nativeButton={false} className="mt-6 h-11" render={<Link href="/shop" />}>
         Return to shop
       </Button>
     </div>
